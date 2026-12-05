@@ -1,0 +1,40 @@
+# Render Blueprint: creates the database, the API and the website together.
+# Steps are in docs/DEPLOYMENT.md
+databases:
+  - name: fitpath-db
+    databaseName: fitpath
+    user: fitpath
+    plan: free
+
+services:
+  - type: web
+    name: fitpath-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fitpath-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false   # paste the website URL here after the first deploy
+
+  - type: web
+    name: fitpath-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: VITE_API_URL
+        sync: false   # paste the API URL here after the first deploy
