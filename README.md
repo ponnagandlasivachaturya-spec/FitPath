@@ -29,12 +29,15 @@ FitPath is deployed on Render and accessible through desktop, tablet, and mobile
 | Resource | Link |
 |---|---|
 | Live Web Application | [Launch FitPath](https://fitpath-web.onrender.com) |
-| Backend REST API | [Backend Deployment](https://fitpath-api-1zbl.onrender.com) |
-| API Health Check | [Check API Status](https://fitpath-api-1zbl.onrender.com/api/health) |
+| Backend API Status | [Check Backend Health](https://fitpath-api-1zbl.onrender.com/api/health) |
+| Backend API Base URL | `https://fitpath-api-1zbl.onrender.com` |
 | GitHub Repository | [View Repository](https://github.com/ponnagandlasivachaturya-spec/FitPath) |
 | Complete Source Code | [Download ZIP](https://github.com/ponnagandlasivachaturya-spec/FitPath/archive/refs/heads/main.zip) |
 | Deployment Documentation | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Testing Documentation | [TEST_REPORT.md](docs/TEST_REPORT.md) |
+
+**Backend Note:** The backend is a REST API and does not serve a web page at its root URL. Use the `/api/health` endpoint to verify backend availability.
+
 
 ### Accessing the Application
 
